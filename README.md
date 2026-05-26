@@ -1,7 +1,7 @@
 # Claude Skills構築ガイド 日本語ダイジェスト
 
 AnthropicのPDF「The Complete Guide to Building Skills for Claude」をもとに、
-日本語で読みやすく再構成した実務向けダイジェストです。
+原文の章立てと論点に沿って日本語で再構成した実務向け詳細ガイドです。
 
 ## 公開ページ
 
@@ -13,4 +13,4 @@ https://mazeltov7.com/claude-skill-guide-ja/
 
 https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf
 
-このリポジトリの`index.html`は、原文PDFの全文翻訳ではなく、要点の日本語要約と実務向け再編集です。
+このリポジトリの`index.html`は、原文PDFの全文翻訳ではなく、章構成に忠実な日本語要約と実務向け再編集です。

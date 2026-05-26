@@ -487,6 +487,67 @@
         gap: 10px;
       }
 
+      .chapter-list {
+        display: grid;
+        gap: 18px;
+      }
+
+      .chapter {
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: #fffdf8;
+      }
+
+      .chapter h3 {
+        margin-bottom: 10px;
+        color: var(--accent-strong);
+        font-size: 1.12rem;
+      }
+
+      .chapter h4 {
+        margin: 16px 0 6px;
+        color: #2c3b42;
+        font-size: 0.98rem;
+      }
+
+      .chapter ul,
+      .chapter ol {
+        margin-top: 8px;
+        padding-left: 1.35rem;
+      }
+
+      .chapter li {
+        margin: 6px 0;
+        color: var(--muted);
+      }
+
+      .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 12px;
+      }
+
+      .metric {
+        padding: 14px;
+        border: 1px solid rgba(47, 125, 109, 0.22);
+        border-radius: var(--radius);
+        background: rgba(47, 125, 109, 0.06);
+      }
+
+      .metric strong {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--accent-strong);
+      }
+
+      .compact-note {
+        margin-top: 12px;
+        color: var(--muted);
+        font-size: 0.94rem;
+      }
+
       .pattern {
         padding: 15px;
         border: 1px solid var(--line);
@@ -546,7 +607,8 @@
 
         .lead-grid,
         .split,
-        .pattern-grid {
+        .pattern-grid,
+        .metric-grid {
           grid-template-columns: 1fr;
         }
 
@@ -599,9 +661,9 @@
           実装時に使いやすい日本語ハンドブックとして要点を再構成しました。
         </p>
         <div class="hero-meta" aria-label="概要">
-          <span class="pill">33ページ分の内容を要約</span>
+          <span class="pill">33ページの章立てに沿った詳細版</span>
           <span class="pill">設計、テスト、配布まで対応</span>
-          <span class="pill">チェックリスト付き</span>
+          <span class="pill">Reference A/B/Cも反映</span>
         </div>
       </div>
     </header>
@@ -626,6 +688,7 @@
         <a href="#testing">テスト</a>
         <a href="#distribution">配布</a>
         <a href="#patterns">実装パターン</a>
+        <a href="#chapter-detail">PDF章別詳説</a>
         <a href="#troubleshooting">トラブル対応</a>
         <a href="#resources">参考資料</a>
         <a href="#checklist">チェックリスト</a>
@@ -972,6 +1035,296 @@ description: このSkillが何を行い、どんな依頼やファイルで使�
                 <strong>専門知識の埋め込み</strong>
                 <span>法務、金融、セキュリティなど、判断基準と監査記録が重要な領域に向きます。</span>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="chapter-detail" class="section-card">
+          <div class="section-head">
+            <h2>PDF章別詳説</h2>
+            <p>
+              ここではPDFの構成に沿って、各章で扱われている論点を日本語で詳しく整理します。
+              原文の逐語訳ではなく、実装時にそのまま判断材料として使えるように再構成しています。
+            </p>
+          </div>
+          <div class="section-body">
+            <div class="chapter-list">
+              <article class="chapter">
+                <h3>Introduction: Skillとは何か</h3>
+                <p>
+                  Skillは、Claudeに特定のタスクやワークフローを一度だけ教え、以後の会話で再利用するための
+                  フォルダ型パッケージです。毎回プロンプトで「この順序で進めて」「この形式で出して」
+                  と説明する代わりに、手順、好み、チーム標準、ドメイン知識をSkill側に持たせます。
+                </p>
+                <h4>この章の要点</h4>
+                <ul>
+                  <li>Skillは、フロントエンド生成、調査、文書作成、複数ステップの業務処理など、繰り返し発生する作業に向く。</li>
+                  <li>Claudeのコード実行、文書生成、MCP連携などの既存機能と組み合わせることで効果が出る。</li>
+                  <li>MCPを作っている場合、Skillは「ツールにアクセスできる」状態を「正しく使える」状態へ引き上げる知識レイヤーになる。</li>
+                  <li>最初の1つは、skill-creatorを使いながら15から30分程度で動くものを作る想定で始める。</li>
+                </ul>
+                <p class="compact-note">
+                  読み進め方として、スタンドアロンSkillを作るならFundamentalsとPlanning and designを中心に、
+                  MCP拡張ならSkills + MCPとCategory 3を重点的に読む構成になっています。
+                </p>
+              </article>
+
+              <article class="chapter">
+                <h3>Chapter 1: Fundamentals</h3>
+                <p>
+                  基本構造は非常に小さく、必須は`SKILL.md`だけです。必要に応じて、実行スクリプト、
+                  詳細ドキュメント、テンプレートや素材を同じフォルダに同梱します。
+                </p>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>要素</th>
+                        <th>役割</th>
+                        <th>置くべき内容</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>`SKILL.md`</td>
+                        <td>必須の入口</td>
+                        <td>YAML frontmatter、Skillの目的、発火条件、実行手順、例、エラー対応。</td>
+                      </tr>
+                      <tr>
+                        <td>`scripts/`</td>
+                        <td>任意の実行コード</td>
+                        <td>検証、変換、API補助、決定的に処理したいチェック。PythonやBashなど。</td>
+                      </tr>
+                      <tr>
+                        <td>`references/`</td>
+                        <td>必要時に読む詳細資料</td>
+                        <td>APIパターン、長い仕様、詳細な例、運用ルール。本文を軽く保つために使う。</td>
+                      </tr>
+                      <tr>
+                        <td>`assets/`</td>
+                        <td>成果物用素材</td>
+                        <td>テンプレート、フォント、アイコン、レポート雛形など。</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <h4>設計原則</h4>
+                <ul>
+                  <li>段階的開示: frontmatter、本文、リンクファイルの3層で、必要な情報だけを読み込む。</li>
+                  <li>合成可能性: 複数Skillが同時に使われても衝突しないよう、責務を広げすぎない。</li>
+                  <li>可搬性: Claude.ai、Claude Code、APIで同じSkill構造を使える。依存環境だけは明示する。</li>
+                </ul>
+                <h4>MCPとの関係</h4>
+                <p>
+                  MCPが提供するのは接続、データ取得、ツール呼び出しです。Skillが提供するのは、
+                  どの順序で何を確認し、どのツールをどう使い、失敗時にどう戻すかという業務知識です。
+                  MCPだけではユーザーが手順を考える必要がありますが、Skillを組み合わせるとワークフローが自動的に立ち上がります。
+                </p>
+              </article>
+
+              <article class="chapter">
+                <h3>Chapter 2: Planning and design</h3>
+                <p>
+                  PDFでは、書き始める前に2から3個の具体的なユースケースを決めることが強調されています。
+                  「何を達成するか」「どの入力で始まるか」「何を呼び出すか」「最後に何ができていれば完了か」
+                  を先に固めます。
+                </p>
+                <h4>良いユースケース定義に含めるもの</h4>
+                <ul>
+                  <li>Trigger: ユーザーが実際に言いそうな依頼文、ファイル種別、作業名。</li>
+                  <li>Steps: 取得、分析、判断、作成、通知など、実行順がわかる手順。</li>
+                  <li>Tools: Claude標準機能、コード実行、MCP、外部ファイルなど必要なもの。</li>
+                  <li>Result: 完了状態。例として、タスクが作られた、レポートが保存された、確認リンクが返った、など。</li>
+                </ul>
+                <h4>3つの典型カテゴリ</h4>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>カテゴリ</th>
+                        <th>狙い</th>
+                        <th>有効な技法</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Document & Asset Creation</td>
+                        <td>文書、スライド、アプリ、デザイン、コードなどを一定品質で作る。</td>
+                        <td>スタイルガイド、ブランド基準、テンプレート、最終品質チェックを埋め込む。</td>
+                      </tr>
+                      <tr>
+                        <td>Workflow Automation</td>
+                        <td>複数ステップの作業を、毎回同じ方法で進める。</td>
+                        <td>検証ゲート、反復改善、レビュー観点、よくある構造のテンプレートを持たせる。</td>
+                      </tr>
+                      <tr>
+                        <td>MCP Enhancement</td>
+                        <td>MCPが持つツール群に、業務知識と手順を重ねる。</td>
+                        <td>MCP呼び出し順序、エラー対応、ドメイン固有の判断、ユーザーが省略しがちな文脈を入れる。</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <h4>成功基準</h4>
+                <div class="metric-grid">
+                  <div class="metric">
+                    <strong>関連依頼で自然に発火する</strong>
+                    <span>10から20件のテスト依頼を作り、明確な依頼と言い換え依頼で読み込まれるかを見る。</span>
+                  </div>
+                  <div class="metric">
+                    <strong>ツール呼び出しが減る</strong>
+                    <span>Skillあり、なしで同じ作業を実行し、ツール呼び出し数やトークン量を比較する。</span>
+                  </div>
+                  <div class="metric">
+                    <strong>APIやMCPの失敗が減る</strong>
+                    <span>ログを見て、リトライ、エラーコード、権限不足、順序ミスが起きていないか確認する。</span>
+                  </div>
+                  <div class="metric">
+                    <strong>ユーザーが次の手順を指示しなくてよい</strong>
+                    <span>テスト中にリダイレクトや補足説明が何回必要だったかを記録する。</span>
+                  </div>
+                </div>
+                <h4>frontmatterの重要性</h4>
+                <p>
+                  YAML frontmatterは、ClaudeがSkillを読み込むかを判断する入口です。`name`はkebab-case、
+                  `description`は「何をするか」と「いつ使うか」の両方を含めます。説明文は短すぎても広すぎても失敗しやすく、
+                  実際のユーザー語彙、対象ファイル、タスク名を入れるのが有効です。
+                </p>
+                <ul>
+                  <li>`SKILL.md`は大文字小文字を含めてこの名前にする。</li>
+                  <li>Skillフォルダと`name`はkebab-caseにする。</li>
+                  <li>Skillフォルダ内に`README.md`は置かず、人間向けREADMEは配布用repoのrootに置く。</li>
+                  <li>frontmatterにXML風の山括弧を入れない。予約語や不正な名前も避ける。</li>
+                </ul>
+              </article>
+
+              <article class="chapter">
+                <h3>Chapter 3: Testing and iteration</h3>
+                <p>
+                  テストの厳密さは利用範囲に合わせます。小規模な内部利用ならClaude.ai上の手動テストで十分な場合があります。
+                  多人数や本番システムで使うなら、Claude CodeやAPIで繰り返し実行できるテストセットを作ります。
+                </p>
+                <h4>3種類のテスト</h4>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>テスト</th>
+                        <th>目的</th>
+                        <th>確認すること</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Triggering tests</td>
+                        <td>読み込まれるべきときだけ読み込まれるか。</td>
+                        <td>明確な依頼、言い換え、無関係な依頼の3種類で試す。</td>
+                      </tr>
+                      <tr>
+                        <td>Functional tests</td>
+                        <td>Skillが期待する作業を最後まで進められるか。</td>
+                        <td>成果物、ツール呼び出し、入力不足、失敗時の案内、保存先を確認する。</td>
+                      </tr>
+                      <tr>
+                        <td>Efficiency tests</td>
+                        <td>Skillによって作業が効率化されているか。</td>
+                        <td>往復回数、ツール呼び出し数、トークン量、ユーザー補正の回数を比較する。</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <h4>反復の進め方</h4>
+                <ol>
+                  <li>まず1つの難しいタスクに絞る。</li>
+                  <li>SkillなしでClaudeに作業させ、うまくいったプロンプトや判断を記録する。</li>
+                  <li>その成功パターンを`SKILL.md`へ移し、再実行する。</li>
+                  <li>失敗した箇所を、説明文、手順、検証スクリプト、参考資料のどこで補うか決める。</li>
+                  <li>発火しすぎ、発火しない、途中で迷う、出力が揺れる、の4系統で修正する。</li>
+                </ol>
+              </article>
+
+              <article class="chapter">
+                <h3>Chapter 4: Distribution and sharing</h3>
+                <p>
+                  配布方法は、誰がどの面からSkillを使うかで分けます。エンドユーザーや開発中の手動検証ならClaude.aiや
+                  Claude Code、本番アプリや自動処理ならAPIやAgent SDKが向いています。
+                </p>
+                <h4>現実的な公開手順</h4>
+                <ol>
+                  <li>SkillをGitHub repoに置く。Skillフォルダ内ではなくrepo rootに人間向けREADMEを書く。</li>
+                  <li>READMEに導入手順、スクリーンショット、例の依頼文、MCPとの組み合わせ価値を書く。</li>
+                  <li>MCPを持つ場合は、MCP側ドキュメントからSkillへリンクし、両方使う理由を説明する。</li>
+                  <li>Claude.aiへのアップロード手順、ZIPの作り方、有効化、接続確認、最初のテスト依頼を用意する。</li>
+                </ol>
+                <h4>説明のしかた</h4>
+                <p>
+                  技術的な中身より、ユーザーが得る結果を先に伝えます。たとえば「YAMLとMarkdownのフォルダ」
+                  と説明するのではなく、「手作業で時間がかかっていたセットアップを、必要なページ、データベース、
+                  テンプレートまで含めて短時間で作れる」と説明します。
+                </p>
+              </article>
+
+              <article class="chapter">
+                <h3>Chapter 5: Patterns and troubleshooting</h3>
+                <p>
+                  PDFでは、Skillの設計は「問題起点」と「ツール起点」のどちらかに寄ると整理されています。
+                  問題起点ではユーザーが達成したい結果を述べ、Skillが適切なツールと順序を選びます。
+                  ツール起点では、すでに接続されたMCPや機能をどう活用するかをSkillが教えます。
+                </p>
+                <h4>5つのパターン</h4>
+                <ul>
+                  <li>Sequential workflow orchestration: 順番と依存関係が重要な作業。各ステップで検証し、失敗時の戻し方を書く。</li>
+                  <li>Multi-MCP coordination: 複数サービスにまたがる作業。フェーズを分け、前段の出力を次段へ渡す。</li>
+                  <li>Iterative refinement: レポートやデザインのように、検証と修正で品質を上げる作業。停止条件も決める。</li>
+                  <li>Context-aware tool selection: ファイル種別、サイズ、共同編集の有無などで使うツールを切り替える。</li>
+                  <li>Domain-specific intelligence: 金融、法務、セキュリティなど、ツール接続だけでは足りない専門判断を埋め込む。</li>
+                </ul>
+                <h4>代表的な失敗と直し方</h4>
+                <ul>
+                  <li>アップロードできない: `SKILL.md`名、YAML区切り、kebab-case、フォルダ階層を確認する。</li>
+                  <li>発火しない: `description`が抽象的すぎる。依頼文、対象ファイル、具体作業名を足す。</li>
+                  <li>発火しすぎる: 対象範囲を狭め、必要なら「この用途では使わない」という除外条件を書く。</li>
+                  <li>MCPが失敗する: Skillの問題かMCP接続の問題かを切り分ける。認証、権限、ツール名の大小文字を見る。</li>
+                  <li>指示が守られない: 重要なルールを上に移し、短い番号付き手順にし、検証はスクリプト化する。</li>
+                  <li>遅い、品質が落ちる: `SKILL.md`を軽くし、詳細は`references/`へ移す。同時有効化するSkill数も見直す。</li>
+                </ul>
+              </article>
+
+              <article class="chapter">
+                <h3>Chapter 6: Resources and references</h3>
+                <p>
+                  最初のSkill作成では、Best Practices Guide、Skills Documentation、API Reference、MCP Documentationを
+                  必要に応じて参照します。skill-creatorは、説明からSkillのドラフトを作り、レビューや改善提案まで行える
+                  作成支援として紹介されています。
+                </p>
+                <h4>参照先の使い分け</h4>
+                <ul>
+                  <li>公式ドキュメント: 構造、API、互換性、MCP連携の正確な仕様を確認する。</li>
+                  <li>公開Skill repo: PDF、DOCX、PPTX、XLSXなど、完成度の高い例から構造を学ぶ。</li>
+                  <li>Partner Skills Directory: Asana、Atlassian、Canva、Figma、Sentry、Zapierなど、実サービス連携の考え方を参考にする。</li>
+                  <li>サポート: 一般質問は開発者コミュニティ、再現可能な不具合はGitHub Issuesへ送る。</li>
+                </ul>
+              </article>
+
+              <article class="chapter">
+                <h3>Reference A/B/C: 付録の実務ポイント</h3>
+                <h4>Reference A: Quick checklist</h4>
+                <p>
+                  作成前、開発中、アップロード前、アップロード後に分けて確認するチェックリストです。
+                  具体的には、ユースケース、ツール、フォルダ構成、frontmatter、発火テスト、機能テスト、
+                  実会話での観察、バージョン更新までを含みます。
+                </p>
+                <h4>Reference B: YAML frontmatter</h4>
+                <p>
+                  必須は`name`と`description`です。任意で`license`、`allowed-tools`、`metadata`などを追加できます。
+                  `description`は発火判定に使われるため、長すぎず、具体的で、ユーザー語彙を含むことが重要です。
+                </p>
+                <h4>Reference C: Complete skill examples</h4>
+                <p>
+                  完成例を読むことが推奨されています。ドキュメント系Skill、ワークフロー例、パートナーSkillを複製して、
+                  自分のユースケースに合わせて改造するのが早い進め方です。
+                </p>
+              </article>
             </div>
           </div>
         </section>
